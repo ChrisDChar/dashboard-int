@@ -10,10 +10,10 @@ import TotalUsersChart from "../assets/TotalUsersChart.png";
 import TrendingUp from "../assets/TrendingUp.png";
 import TrendingDown from "../assets/TrendingDown.png";
 
-import InstagramIcon from "../assets/Instagram.png";
-import TelegramIcon from "../assets/Telegram.png";
-import FacebookIcon from "../assets/Facebook.png";
-import YoutubeIcon from "../assets/Youtube.png";
+import InstagramIcon from "../assets/instagram.png";
+import TelegramIcon from "../assets/telegram.png";
+import FacebookIcon from "../assets/facebook.png";
+import YoutubeIcon from "../assets/youtube.png";
 
 const stats = [
   {
