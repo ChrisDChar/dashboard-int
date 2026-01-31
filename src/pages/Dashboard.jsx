@@ -1,5 +1,5 @@
 import AiReplies from "../assets/AiReplies.png";
-import AiRepliesChart from "../assets/AiRepliesChart.png";
+import AiRepliesChart from "../assets/AIRepliesChart.png";
 import Conversation from "../assets/Conversation.png";
 import ConversationChart from "../assets/ConversationChart.png";
 import MainChart from "../assets/MainChart.png";
