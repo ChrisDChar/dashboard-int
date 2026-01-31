@@ -104,19 +104,15 @@ const platforms = [
 ];
 
 export default function Dashboard() {
+  const progressPercent = 85;
+
   return (
     <div className="min-h-screen bg-slate-50 p-6 space-y-6">
       <div className="bg-white rounded-xl px-5 py-4 flex items-center justify-between">
         <h1 className="text-xl font-semibold">Bosh sahifa</h1>
         <div className="flex items-center gap-3">
-          <input
-            type="date"
-            className="border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#64748B] outline-none"
-          />
-          <input
-            type="date"
-            className="border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#64748B] outline-none"
-          />
+          <input type="date" className="border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#64748B] outline-none" />
+          <input type="date" className="border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#64748B] outline-none" />
         </div>
       </div>
 
@@ -163,18 +159,35 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5">
-          <h2 className="text-[20px] font-bold text-[#64748B]">AI vs Human handling</h2>
-          <div className="mt-6 flex items-end gap-9 h-64">
-            {aiVsHuman.map((item) => (
-              <div key={item.date} className="flex flex-col items-center w-8">
-                <div className="flex flex-col justify-end h-52 w-full">
-                  <div className="bg-[#FDBA74] rounded-t-lg" style={{ height: `${item.human}%` }} />
-                  <div className="bg-[#0081FB] rounded-b-lg" style={{ height: `${item.ai}%` }} />
+        <div className="bg-white rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <h2 className="text-[20px] font-bold text-[#64748B]">AI vs Human handling</h2>
+            <div className="mt-6 flex items-end gap-9 h-52">
+              {aiVsHuman.map((item) => (
+                <div key={item.date} className="flex flex-col items-center w-8">
+                  <div className="flex flex-col justify-end h-44 w-full">
+                    <div className="bg-[#FDBA74] rounded-t-md" style={{ height: `${item.human}%` }} />
+                    <div className="bg-[#0081FB] rounded-b-md" style={{ height: `${item.ai}%` }} />
+                  </div>
+                  <span className="mt-2 text-xs text-slate-400">{item.date}</span>
                 </div>
-                <span className="mt-2 text-xs text-slate-400">{item.date}</span>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6 bg-slate-50 rounded-xl p-4">
+            <div className="flex justify-between items-center">
+              <p className="text-sm text-slate-500">Average First Response Time</p>
+              <span className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-md">-12s</span>
+            </div>
+            <p className="text-xl font-semibold mt-1">1m 42s</p>
+            <div className="flex justify-between text-xs text-slate-400 mt-1">
+              <span>Target: 2m</span>
+              <span>{progressPercent}% Optimal</span>
+            </div>
+            <div className="mt-2 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div className="h-full bg-green-500 rounded-full" style={{ width: `${progressPercent}%` }} />
+            </div>
           </div>
         </div>
       </div>
@@ -187,9 +200,7 @@ export default function Dashboard() {
               <div className="flex items-center gap-3">
                 <div
                   className="w-11 h-11 rounded-full flex items-center justify-center"
-                  style={{
-                    background: `conic-gradient(${item.color} ${item.progress}deg, #E5E7EB 0deg)`,
-                  }}
+                  style={{ background: `conic-gradient(${item.color} ${item.progress}deg, #E5E7EB 0deg)` }}
                 >
                   <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center">
                     <img src={item.icon} className="w-5 h-5" />
@@ -200,9 +211,7 @@ export default function Dashboard() {
                   <p className="text-xs text-slate-500">{item.subscribers} subscriber</p>
                 </div>
               </div>
-              <span className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-md">
-                +12.2%
-              </span>
+              <span className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-md">+12.2%</span>
             </div>
           ))}
         </div>
